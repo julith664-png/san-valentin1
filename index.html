@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #8b0000, #b3003b);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Corazones cayendo */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #ff4d6d;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: 3em;
+    letter-spacing: 2px;
+}
+
+.mensaje {
+    font-size: 1.2em;
+    margin: 20px;
+    font-style: italic;
+}
+
+.calendario {
+    background: #cce6ff;
+    color: #003366;
+    width: 280px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.calendario h2 {
+    margin: 0;
+    font-family: cursive;
+}
+
+.dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 10px;
+}
+
+.dias div {
+    padding: 5px;
+}
+
+.corazon-dia {
+    background: red;
+    color: white;
+    border-radius: 50%;
+}
+
+.section {
+    margin: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1a4d;
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Feliz Primer San Valentín Juntos ❤️</h1>
+
+<p class="mensaje">
+Hoy el mundo se llena de corazones.<br>
+Pero el mío ya tenía nombre.<br>
+Feliz San Valentín.<br>
+Gracias por estar.
+</p>
+
+<div class="calendario">
+    <h2>Febrero</h2>
+    <div class="dias">
+        <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
+        <div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div>
+        <div class="corazon-dia">14</div>
+        <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+        <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+        <div>27</div><div>28</div>
+    </div>
+</div>
+
+<!-- Juego 1 -->
+<div class="section">
+    <h2>🎮 Juego 1: ¿Cuánto te quiero?</h2>
+    <button onclick="mostrarQuiero()">Haz clic para descubrirlo</button>
+    <p id="respuestaQuiero" class="hidden">¡Hasta el infinito y más allá! 💘</p>
+</div>
+
+<!-- Juego 2 -->
+<div class="section">
+    <h2>🎮 Juego 2: ¿Cuánto te amo?</h2>
+    <button onclick="mostrarAmo()">Haz clic para descubrirlo</button>
+    <p id="respuestaAmo" class="hidden">Te amo 3 millonessss 💖</p>
+</div>
+
+<!-- Juego 3 -->
+<div class="section">
+    <h2>🎮 Juego 3: Elige un corazón</h2>
+    <button onclick="mensaje1()">❤️</button>
+    <button onclick="mensaje2()">💗</button>
+    <button onclick="mensaje3()">💖</button>
+    <p id="mensajeCorazon"></p>
+</div>
+
+<script>
+
+// Juegos
+function mostrarQuiero() {
+    document.getElementById("respuestaQuiero").classList.remove("hidden");
+}
+
+function mostrarAmo() {
+    document.getElementById("respuestaAmo").classList.remove("hidden");
+}
+
+function mensaje1() {
+    document.getElementById("mensajeCorazon").innerHTML = "Eres mi lugar seguro 💞";
+}
+
+function mensaje2() {
+    document.getElementById("mensajeCorazon").innerHTML = "Me haces la persona más feliz 💗";
+}
+
+function mensaje3() {
+    document.getElementById("mensajeCorazon").innerHTML = "Quiero muchos San Valentín más contigo 💖";
+}
+
+// Corazones cayendo
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("heart");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+    corazon.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+
+</script>
+
+</body>
+</html>
+
